@@ -4,7 +4,11 @@
     "minecraft:visual/fog_color": "#d9c4f5",
     "minecraft:visual/sky_color": "#c9a8f0",
     "minecraft:visual/fog_start_distance": 2.0,
-    "minecraft:visual/fog_end_distance": 28.0
+    "minecraft:visual/fog_end_distance": 28.0,
+    "minecraft:gameplay/bed_rule": {
+      "can_set_spawn": "never",
+      "can_sleep": "never"
+    }
   },
   "coordinate_scale": 1.0,
   "has_ceiling": false,

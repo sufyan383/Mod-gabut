@@ -9,6 +9,7 @@ import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 public class GabutClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
+        LayarMimpi.register();
         EntityRenderers.register(GabutMod.GULING_TERBANG, ThrownItemRenderer::new);
         EntityRenderers.register(GabutMod.TNT_TERBANG, ThrownItemRenderer::new);
         EntityRenderers.register(GabutMod.KAOS_KAKI_TERBANG, ThrownItemRenderer::new);
