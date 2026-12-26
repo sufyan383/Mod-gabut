@@ -1,7 +1,7 @@
 # Gabut Mod (Fabric, Minecraft Java 1.21.11)
 
 ## Build jadi .jar
-1. Install JDK 21.
+1. Install JDK 25.
 2. Extract zip ini, buka terminal di folder `gabut`.
 3. Windows: `gradlew.bat build` | Linux/Mac: `bash gradlew build`
 4. Ambil `build/libs/gabut-1.0.0.jar` (bukan yang `-sources`).
