@@ -1,5 +1,6 @@
 package com.gabut;
 
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -32,6 +33,11 @@ public class TntProjectile extends ThrowableItemProjectile {
     @Override
     public void tick() {
         super.tick();
+        // jejak asap dan api
+        if (level() instanceof ServerLevel server && !isRemoved()) {
+            server.sendParticles(ParticleTypes.SMOKE, getX(), getY(), getZ(), 3, 0.1, 0.1, 0.1, 0.0);
+            server.sendParticles(ParticleTypes.FLAME, getX(), getY(), getZ(), 1, 0.05, 0.05, 0.05, 0.01);
+        }
         // biar gak terbang selamanya kalau ditembak ke langit
         if (!level().isClientSide() && !isRemoved() && tickCount > 100) {
             meledak();
@@ -52,6 +58,6 @@ public class TntProjectile extends ThrowableItemProjectile {
         discard();
         // 4.0 = kekuatan TNT biasa
         server.explode(this, x, y, z, 4.0f, Level.ExplosionInteraction.TNT);
-        server.sendParticles(GabutMod.KUPU_KUPU, x, y + 1.0, z, 30, 1.5, 1.0, 1.5, 0.0);
+        server.sendParticles(GabutMod.KUPU_KUPU, x, y + 1.0, z, 45, 1.8, 1.2, 1.8, 0.0);
     }
 }

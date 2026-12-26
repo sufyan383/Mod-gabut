@@ -1,5 +1,6 @@
 package com.gabut;
 
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -41,6 +42,7 @@ public class GulingProjectile extends ThrowableItemProjectile {
     protected void onHit(HitResult hit) {
         super.onHit(hit);
         if (level() instanceof ServerLevel server) {
+            server.sendParticles(ParticleTypes.CLOUD, getX(), getY(), getZ(), 15, 0.3, 0.3, 0.3, 0.05);
             spawnAtLocation(server, getItem().copy());
             discard();
         }
