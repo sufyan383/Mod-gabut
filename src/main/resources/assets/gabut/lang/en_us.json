@@ -6,5 +6,11 @@
   "item.gabut.pedang_kupu": "Pedang Kupu-Kupu",
   "item.gabut.jam_weker": "Jam Weker",
   "item.gabut.kaos_kaki": "Kaos Kaki Bau",
-  "entity.gabut.kaos_kaki_terbang": "Kaos Kaki Terbang"
+  "entity.gabut.kaos_kaki_terbang": "Kaos Kaki Terbang",
+  "item.gabut.guling_plus": "Bantal Guling +",
+  "item.gabut.tongkat_tnt_plus": "Tongkat TNT +",
+  "item.gabut.pedang_kupu_plus": "Pedang Kupu-Kupu +",
+  "item.gabut.jam_weker_plus": "Jam Weker +",
+  "item.gabut.kaos_kaki_plus": "Kaos Kaki Bau +",
+  "block.gabut.blok_mimpi": "Blok Mimpi"
 }

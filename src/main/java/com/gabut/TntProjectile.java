@@ -12,6 +12,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.HitResult;
 
 public class TntProjectile extends ThrowableItemProjectile {
+    boolean plus; // versi upgrade: lebih sakit, blok gak hancur
+
     public TntProjectile(EntityType<? extends TntProjectile> type, Level level) {
         super(type, level);
     }
@@ -57,7 +59,8 @@ public class TntProjectile extends ThrowableItemProjectile {
         double x = getX(), y = getY(), z = getZ();
         discard();
         // 4.0 = kekuatan TNT biasa
-        server.explode(this, x, y, z, 4.0f, Level.ExplosionInteraction.TNT);
+        server.explode(this, x, y, z, plus ? 6.0f : 4.0f,
+                plus ? Level.ExplosionInteraction.NONE : Level.ExplosionInteraction.TNT);
         server.sendParticles(GabutMod.KUPU_KUPU, x, y + 1.0, z, 45, 1.8, 1.2, 1.8, 0.0);
     }
 }

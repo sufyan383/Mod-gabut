@@ -52,7 +52,7 @@ public class GulingItem extends Item {
         if (lama % 10 == 0) {
             user.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 20, 1));
         }
-        if (lama > 0 && lama % 40 == 0) {
+        if (lama > 0 && lama % (stack.is(GabutMod.GULING_PLUS) ? 20 : 40) == 0) {
             user.heal(1.0f); // setengah hati tiap 2 detik
         }
         if (lama >= 300) { // 15 detik: ketiduran
@@ -65,6 +65,6 @@ public class GulingItem extends Item {
     // Dipukulin: damage kecil, mental jauh
     @Override
     public void hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
-        target.knockback(1.8, attacker.getX() - target.getX(), attacker.getZ() - target.getZ());
+        target.knockback(stack.is(GabutMod.GULING_PLUS) ? 3.0 : 1.8, attacker.getX() - target.getX(), attacker.getZ() - target.getZ());
     }
 }

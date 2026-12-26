@@ -32,8 +32,9 @@ public class GulingProjectile extends ThrowableItemProjectile {
     protected void onHitEntity(EntityHitResult hit) {
         super.onHitEntity(hit);
         if (hit.getEntity() instanceof LivingEntity target && level() instanceof ServerLevel) {
-            target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 100, 6));
-            target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 100, 2));
+            int lama = getItem().is(GabutMod.GULING_PLUS) ? 200 : 100;
+            target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, lama, 6));
+            target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, lama, 2));
         }
     }
 

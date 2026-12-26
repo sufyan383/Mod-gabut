@@ -12,14 +12,18 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
 public class TntStickItem extends Item {
-    public TntStickItem(Properties properties) {
+    private final boolean plus;
+
+    public TntStickItem(Properties properties, boolean plus) {
         super(properties);
+        this.plus = plus;
     }
 
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
         if (!level.isClientSide()) {
             TntProjectile tnt = new TntProjectile(GabutMod.TNT_TERBANG, player, level, new ItemStack(Items.TNT));
+            tnt.plus = plus;
             Vec3 arah = player.getLookAngle();
             tnt.shoot(arah.x, arah.y, arah.z, 1.6f, 0.0f); // lurus sesuai crosshair
             level.addFreshEntity(tnt);

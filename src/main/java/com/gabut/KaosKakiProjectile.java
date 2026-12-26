@@ -31,7 +31,7 @@ public class KaosKakiProjectile extends ThrowableItemProjectile {
     protected void onHit(HitResult hit) {
         super.onHit(hit);
         if (level() instanceof ServerLevel server) {
-            for (LivingEntity korban : server.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(3.0))) {
+            for (LivingEntity korban : server.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(getItem().is(GabutMod.KAOS_KAKI_PLUS) ? 5.0 : 3.0))) {
                 if (korban == getOwner()) continue;
                 korban.addEffect(new MobEffectInstance(MobEffects.POISON, 120, 1));
                 korban.addEffect(new MobEffectInstance(MobEffects.NAUSEA, 160, 0));

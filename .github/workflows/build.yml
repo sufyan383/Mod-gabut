@@ -26,7 +26,15 @@ jobs:
           echo "forceload add -32 -32 48 48" >&3; sleep 15
           echo "place structure gabut:kamar_mimpi 0 -60 0" >&3; sleep 10
           for t in kamar_mimpi rahasia; do echo "loot spawn 0 -50 0 loot gabut:chests/$t" >&3; done; sleep 5
+          echo "place structure gabut:toko_mimpi 32 -60 32" >&3; sleep 10
+          echo "data get entity @e[type=wandering_trader,limit=1] Offers" >&3
+          echo "toko" >&3; sleep 10
+          echo "execute in gabut:mimpi run forceload add -16 -16 16 16" >&3; sleep 15
+          echo "execute in gabut:mimpi run place template gabut:rumah_mimpi -4 4 0" >&3; sleep 5
+          echo "loot spawn 0 -50 0 loot gabut:chests/mimpi" >&3; sleep 3
           echo "stop" >&3; sleep 30
           cat server.log
           grep -q 'Generated structure' server.log
+          grep -q 'gabut:jam_weker_plus' server.log
+          grep -q 'Loaded template "gabut:rumah_mimpi"' server.log
           ! grep -E "Couldn't parse|Failed to load|Unknown registry key|Exception" server.log
