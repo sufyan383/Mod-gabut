@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "gabut",
+  "version": "${version}",
+  "name": "Gabut Mod",
+  "description": "Bantal guling ajaib dan tongkat TNT",
+  "license": "CC0-1.0",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.gabut.GabutMod"
+    ],
+    "client": [
+      "com.gabut.client.GabutClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
