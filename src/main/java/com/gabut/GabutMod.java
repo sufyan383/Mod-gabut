@@ -30,6 +30,7 @@ public class GabutMod implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        JamWekerItem.registerTanda();
         GULING_TERBANG = entity("guling_terbang",
                 EntityType.Builder.<GulingProjectile>of(GulingProjectile::new, MobCategory.MISC));
         TNT_TERBANG = entity("tnt_terbang",
