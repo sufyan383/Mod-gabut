@@ -14,3 +14,19 @@ jobs:
         with:
           name: gabut-mod
           path: build/libs/
+      - name: Tes di server
+        run: |
+          mkdir -p run
+          echo "eula=true" > run/eula.txt
+          printf 'online-mode=false\nlevel-type=minecraft\\:flat\n' > run/server.properties
+          mkfifo perintah
+          (bash ./gradlew runServer --no-daemon --no-configuration-cache < perintah > server.log 2>&1) &
+          exec 3> perintah
+          for i in $(seq 1 120); do grep -q 'Done (' server.log && break; sleep 5; done
+          echo "forceload add -32 -32 48 48" >&3; sleep 15
+          echo "place structure gabut:kamar_mimpi 0 -60 0" >&3; sleep 10
+          for t in kamar_mimpi rahasia; do echo "loot spawn 0 -50 0 loot gabut:chests/$t" >&3; done; sleep 5
+          echo "stop" >&3; sleep 30
+          cat server.log
+          grep -q 'Generated structure' server.log
+          ! grep -E "Couldn't parse|Failed to load|Unknown registry key|Exception" server.log

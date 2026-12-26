@@ -11,6 +11,7 @@ public class GabutClient implements ClientModInitializer {
     public void onInitializeClient() {
         EntityRenderers.register(GabutMod.GULING_TERBANG, ThrownItemRenderer::new);
         EntityRenderers.register(GabutMod.TNT_TERBANG, ThrownItemRenderer::new);
+        EntityRenderers.register(GabutMod.KAOS_KAKI_TERBANG, ThrownItemRenderer::new);
         ParticleFactoryRegistry.getInstance().register(GabutMod.KUPU_KUPU,
                 sprites -> (type, level, x, y, z, vx, vy, vz, random) ->
                         new KupuKupuParticle(level, x, y, z, sprites));
