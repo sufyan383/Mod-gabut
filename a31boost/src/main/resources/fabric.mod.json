@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "a31boost",
+  "version": "${version}",
+  "name": "A31Boost",
+  "description": "Conservative low-end client settings for Minecraft 1.21.11.",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["id.a31boost.A31Boost"]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
