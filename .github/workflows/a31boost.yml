@@ -1,0 +1,27 @@
+name: A31Boost build
+
+on:
+  push:
+    branches: [a31boost]
+    paths:
+      - "a31boost/**"
+      - ".github/workflows/a31boost.yml"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: gradle
+      - name: Build A31Boost
+        run: ./gradlew -p a31boost build --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: A31Boost-1.21.11
+          path: a31boost/build/libs/A31Boost-*.jar
+          if-no-files-found: error
